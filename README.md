@@ -25,12 +25,12 @@ A bilingual, dark-themed single-page portfolio for **Isabella Alvarado**, a Fron
 ## Getting Started
 
 ```bash
-bun dev         # development server
-bun build       # production build
-bun start       # start production server
-bun lint        # ESLint
-bun typecheck   # tsc --noEmit
-bun format      # Prettier
+npm run dev         # development server
+npm run build       # production build
+npm run start       # start production server
+npm run lint        # ESLint
+npm run typecheck   # tsc --noEmit
+npm run format      # Prettier
 ```
 
 ## Project Structure
