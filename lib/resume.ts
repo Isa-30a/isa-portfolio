@@ -105,8 +105,6 @@ const stripHtml = (value: string) =>
     .replace(/\s+/g, " ")
     .trim()
 
-export const resumePdfPath = "/resume-isabella-alvarado.pdf"
-
 const esTranslations: {
   experience: ResumeData["experience"]
   education: ResumeData["education"]
