@@ -1,7 +1,8 @@
 import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google"
-import { headers } from "next/headers"
+import { notFound } from "next/navigation"
 
-import "./globals.css"
+import "../globals.css"
+import { isLocale, locales } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 const spaceGroteskHeading = Space_Grotesk({
@@ -25,17 +26,26 @@ export const metadata = {
     "Simple portfolio with resume data, selected work, and direct contact links.",
 }
 
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }))
+}
+
 export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode
+  params: Promise<{ lang: string }>
 }>) {
-  const requestHeaders = await headers()
-  const locale = requestHeaders.get("x-locale") ?? "en"
+  const { lang } = await params
+
+  if (!isLocale(lang)) {
+    notFound()
+  }
 
   return (
     <html
-      lang={locale}
+      lang={lang}
       className={cn(
         "antialiased",
         fontMono.variable,
